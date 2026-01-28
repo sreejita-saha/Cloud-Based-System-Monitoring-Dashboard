@@ -112,3 +112,221 @@
 2026-01-28 13:09:32,558 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14063.15 MB / 16068.70 MB (87.5%)
 2026-01-28 13:09:32,560 [INFO] app - read_metrics took 10436.34 ms to execute
 2026-01-28 13:09:32,561 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:09:32] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:25:29,410 [INFO] root - Starting Flask app
+2026-01-28 13:25:29,490 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 13:25:29,491 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 13:25:29,495 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:25:30,351 [INFO] root - Starting Flask app
+2026-01-28 13:25:30,386 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:25:30,393 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:25:33,544 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:25:33] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 13:25:37,791 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:25:37,916 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:25:48,652 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6580 across 390 processes
+2026-01-28 13:25:48,654 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14825.70 MB / 16068.70 MB (92.3%)
+2026-01-28 13:25:48,656 [INFO] app - read_metrics took 10864.05 ms to execute
+2026-01-28 13:25:48,658 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:25:48] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:25:54,986 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:25:54,986 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:26:05,452 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6566 across 389 processes
+2026-01-28 13:26:05,453 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14609.18 MB / 16068.70 MB (90.9%)
+2026-01-28 13:26:05,454 [INFO] app - read_metrics took 10467.55 ms to execute
+2026-01-28 13:26:05,455 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:26:05] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:29:05,452 [INFO] root - Starting Flask app
+2026-01-28 13:29:05,469 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 13:29:05,469 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 13:29:05,471 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:29:05,711 [INFO] root - Starting Flask app
+2026-01-28 13:29:05,720 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:29:05,722 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:29:13,137 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:29:13] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 13:29:16,228 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:29:16,300 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:29:21,447 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6707 across 388 processes
+2026-01-28 13:29:21,447 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14220.24 MB / 16068.70 MB (88.5%)
+2026-01-28 13:29:21,448 [INFO] app - read_metrics took 5219.71 ms to execute
+2026-01-28 13:29:21,448 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:29:21] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:30:03,677 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:30:03,677 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:30:10,848 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:30:10,882 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:30:13,783 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6606 across 386 processes
+2026-01-28 13:30:13,812 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14509.02 MB / 16068.70 MB (90.3%)
+2026-01-28 13:30:13,835 [INFO] app - read_metrics took 10157.95 ms to execute
+2026-01-28 13:30:13,865 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:30:13] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:30:15,609 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:30:15] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 13:30:20,976 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6639 across 387 processes
+2026-01-28 13:30:20,977 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14307.81 MB / 16068.70 MB (89.0%)
+2026-01-28 13:30:20,978 [INFO] app - read_metrics took 10096.27 ms to execute
+2026-01-28 13:30:20,979 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:30:20] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:30:21,168 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:30:21,168 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:30:29,481 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6631 across 388 processes
+2026-01-28 13:30:29,482 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14313.88 MB / 16068.70 MB (89.1%)
+2026-01-28 13:30:29,482 [INFO] app - read_metrics took 8313.83 ms to execute
+2026-01-28 13:30:29,483 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:30:29] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:31:28,800 [INFO] root - Starting Flask app
+2026-01-28 13:31:28,818 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 13:31:28,818 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 13:31:28,820 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:31:29,055 [INFO] root - Starting Flask app
+2026-01-28 13:31:29,064 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:31:29,065 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:31:35,064 [INFO] HelloHandler - Handling request to '/hello'
+2026-01-28 13:31:35,064 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:31:35] "GET /hello HTTP/1.1" 200 -
+2026-01-28 13:34:05,479 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 13:34:05,529 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:34:05,807 [INFO] root - Starting Flask app
+2026-01-28 13:34:05,817 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:34:05,819 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:34:07,836 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 13:34:07,883 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:34:08,125 [INFO] root - Starting Flask app
+2026-01-28 13:34:08,134 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:34:08,136 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:34:43,881 [INFO] root - Starting Flask app
+2026-01-28 13:34:43,903 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 13:34:43,903 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 13:34:43,905 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:34:44,163 [INFO] root - Starting Flask app
+2026-01-28 13:34:44,173 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:34:44,175 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:34:46,999 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:34:46] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 13:34:52,427 [INFO] HelloHandler - Handling request to '/hello'
+2026-01-28 13:34:52,428 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:34:52] "GET /hello HTTP/1.1" 200 -
+2026-01-28 13:35:00,738 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:35:00,807 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:35:05,952 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6620 across 387 processes
+2026-01-28 13:35:05,953 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14054.44 MB / 16068.70 MB (87.5%)
+2026-01-28 13:35:05,954 [INFO] app - read_metrics took 5215.37 ms to execute
+2026-01-28 13:35:05,954 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:35:05] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:39:05,751 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 13:39:05,813 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:39:06,178 [INFO] root - Starting Flask app
+2026-01-28 13:39:06,191 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:39:06,194 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:39:12,222 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\lib_blocktimer\\blocktimer.py', reloading
+2026-01-28 13:39:12,273 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:39:12,516 [INFO] root - Starting Flask app
+2026-01-28 13:39:12,526 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:39:12,528 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:40:32,844 [INFO] root - Starting Flask app
+2026-01-28 13:40:32,865 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 13:40:32,865 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 13:40:32,867 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:40:33,100 [INFO] root - Starting Flask app
+2026-01-28 13:40:33,108 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:40:33,110 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:40:35,515 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:40:35] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 13:40:41,114 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:40:41,175 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:40:46,025 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6426 across 385 processes
+2026-01-28 13:40:46,026 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 13897.44 MB / 16068.70 MB (86.5%)
+2026-01-28 13:40:46,026 [INFO] app - read_metrics took 4911.77 ms to execute
+2026-01-28 13:40:46,027 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:40:46] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:41:15,183 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:41:15,183 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:41:19,165 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:41:19,199 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:41:25,850 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6437 across 386 processes
+2026-01-28 13:41:25,875 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 13662.07 MB / 16068.70 MB (85.0%)
+2026-01-28 13:41:25,892 [INFO] app - read_metrics took 10708.17 ms to execute
+2026-01-28 13:41:25,921 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:41:25] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:41:28,242 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6447 across 387 processes
+2026-01-28 13:41:28,243 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 13691.97 MB / 16068.70 MB (85.2%)
+2026-01-28 13:41:28,244 [INFO] app - read_metrics took 9045.27 ms to execute
+2026-01-28 13:41:28,245 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:41:28] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 13:43:16,577 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 13:43:16,632 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:43:16,910 [INFO] root - Starting Flask app
+2026-01-28 13:43:16,922 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:43:16,924 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:43:18,938 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 13:43:18,992 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:43:19,315 [INFO] root - Starting Flask app
+2026-01-28 13:43:19,326 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:43:19,328 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:43:35,050 [INFO] root - Starting Flask app
+2026-01-28 13:43:35,067 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 13:43:35,068 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 13:43:35,069 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:43:35,318 [INFO] root - Starting Flask app
+2026-01-28 13:43:35,328 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:43:35,329 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:43:37,210 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:43:37] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 13:43:39,402 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:43:39,475 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:43:44,536 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6508 across 388 processes
+2026-01-28 13:43:44,537 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 13716.04 MB / 16068.70 MB (85.4%)
+2026-01-28 13:43:44,537 [INFO] app - read_metrics took 5134.77 ms to execute
+2026-01-28 13:43:44,538 [ERROR] app - Error in /metrics route: Object of type datetime is not JSON serializable
+Traceback (most recent call last):
+  File "C:\Users\sreej\.cursor\projects\CloudBasedSystemMonitoringDashboard\app.py", line 83, in metrics
+    _json.dumps(response_payload, indent=2),
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sreej\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "C:\Users\sreej\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "C:\Users\sreej\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "C:\Users\sreej\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type datetime is not JSON serializable
+when serializing dict item 'timestamp'
+when serializing dict item 'data'
+2026-01-28 13:43:44,621 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:43:44] "[35m[1mGET /metrics HTTP/1.1[0m" 500 -
+2026-01-28 13:44:23,550 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 13:44:23,597 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:44:23,848 [INFO] root - Starting Flask app
+2026-01-28 13:44:23,858 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:44:23,860 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:44:25,877 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 13:44:25,922 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:44:26,163 [INFO] root - Starting Flask app
+2026-01-28 13:44:26,174 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:44:26,176 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:44:50,253 [INFO] root - Starting Flask app
+2026-01-28 13:44:50,272 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 13:44:50,272 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 13:44:50,273 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 13:44:50,514 [INFO] root - Starting Flask app
+2026-01-28 13:44:50,524 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 13:44:50,526 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 13:44:53,287 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:44:53] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 13:44:57,687 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 13:44:57,750 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 13:45:02,957 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6488 across 387 processes
+2026-01-28 13:45:02,957 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14504.36 MB / 16068.70 MB (90.3%)
+2026-01-28 13:45:02,958 [INFO] app - read_metrics took 5270.13 ms to execute
+2026-01-28 13:45:02,958 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 13:45:02] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:02:36,208 [INFO] root - Starting Flask app
+2026-01-28 14:02:36,250 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 14:02:36,250 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 14:02:36,252 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:02:36,544 [INFO] root - Starting Flask app
+2026-01-28 14:02:36,555 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:02:36,560 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:02:55,637 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:02:55] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 14:02:58,204 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:02:58,280 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 14:03:04,258 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6596 across 393 processes
+2026-01-28 14:03:04,259 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 15162.07 MB / 16068.70 MB (94.4%)
+2026-01-28 14:03:04,259 [INFO] app - read_metrics took 6054.79 ms to execute
+2026-01-28 14:03:04,260 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:03:04] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:34:08,672 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:34:08,674 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 14:34:14,360 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6658 across 398 processes
+2026-01-28 14:34:14,361 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14321.42 MB / 16068.70 MB (89.1%)
+2026-01-28 14:34:14,362 [INFO] app - read_metrics took 5688.38 ms to execute
+2026-01-28 14:34:14,364 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:34:14] "GET /metrics HTTP/1.1" 200 -
