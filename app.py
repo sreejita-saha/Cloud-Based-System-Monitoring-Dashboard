@@ -1,5 +1,6 @@
 import logging
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
 from threading import Lock
 
 from flask import Flask, jsonify, request
@@ -8,10 +9,11 @@ from lib_config.config_loader import load_config
 from lib_utils.logging_setup import setup_logging
 from lib_blocktimer import BlockTimer
 from lib_metrics_datamodel.metrics_datamodel import Device, DataSnapshot
-from lib_config.config_loader import load_config
 # ...
 
-config = load_config()  # load once at import time
+# Resolve config path relative to this file so it works when cwd is not the project root (e.g. on PythonAnywhere)
+_APP_DIR = Path(__file__).resolve().parent
+config = load_config(_APP_DIR / "config.json")
 
 CACHE_TTL_SECONDS = int(
     config.get("metrics", {}).get("cache_ttl_seconds", 30)
@@ -256,7 +258,7 @@ def metrics_view():
 if __name__ == "__main__":
     # Set up logging and load config
     setup_logging()
-    config = load_config()
+    config = load_config(_APP_DIR / "config.json")
 
     flask_cfg = config.get("flask", {})
     host = flask_cfg.get("host", "127.0.0.1")
