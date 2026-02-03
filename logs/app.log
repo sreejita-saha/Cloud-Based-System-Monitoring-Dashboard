@@ -330,3 +330,162 @@ when serializing dict item 'data'
 2026-01-28 14:34:14,361 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14321.42 MB / 16068.70 MB (89.1%)
 2026-01-28 14:34:14,362 [INFO] app - read_metrics took 5688.38 ms to execute
 2026-01-28 14:34:14,364 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:34:14] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:48:49,322 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 14:48:49,538 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:48:49,883 [INFO] root - Starting Flask app
+2026-01-28 14:48:49,899 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:48:49,906 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:48:52,926 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 14:48:52,975 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:48:53,291 [INFO] root - Starting Flask app
+2026-01-28 14:48:53,303 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:48:53,305 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:52:18,808 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 14:52:18,860 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:52:19,163 [INFO] root - Starting Flask app
+2026-01-28 14:52:19,176 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:52:19,179 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:52:26,208 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 14:52:26,255 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:52:26,550 [INFO] root - Starting Flask app
+2026-01-28 14:52:26,561 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:52:26,563 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:52:31,591 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 14:52:31,640 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:52:32,011 [INFO] root - Starting Flask app
+2026-01-28 14:52:32,029 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:52:32,032 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:52:40,066 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 14:52:40,114 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:52:40,401 [INFO] root - Starting Flask app
+2026-01-28 14:52:40,411 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:52:40,414 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:53:53,492 [INFO] root - Starting Flask app
+2026-01-28 14:53:53,519 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 14:53:53,519 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 14:53:53,521 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:53:53,772 [INFO] root - Starting Flask app
+2026-01-28 14:53:53,781 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:53:53,783 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:54:00,749 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:54:00,750 [INFO] app - Cache MISS: no valid snapshot, reading fresh metrics
+2026-01-28 14:54:00,851 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 14:54:09,712 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6677 across 398 processes
+2026-01-28 14:54:09,715 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14874.66 MB / 16068.70 MB (92.6%)
+2026-01-28 14:54:09,716 [INFO] app - read_metrics took 8965.63 ms to execute
+2026-01-28 14:54:09,717 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:54:09] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:54:22,749 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:54:22,749 [INFO] app - Cache HIT: using cached metrics snapshot (age=22.0s, expires_at=2026-01-28T14:54:30.750415+00:00)
+2026-01-28 14:54:22,750 [INFO] app - read_metrics took 0.77 ms to execute
+2026-01-28 14:54:22,752 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:54:22] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:54:27,541 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:54:27,542 [INFO] app - Cache HIT: using cached metrics snapshot (age=26.8s, expires_at=2026-01-28T14:54:30.750415+00:00)
+2026-01-28 14:54:27,542 [INFO] app - read_metrics took 0.50 ms to execute
+2026-01-28 14:54:27,543 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:54:27] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:54:29,318 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:54:29,318 [INFO] app - Cache HIT: using cached metrics snapshot (age=28.6s, expires_at=2026-01-28T14:54:30.750415+00:00)
+2026-01-28 14:54:29,319 [INFO] app - read_metrics took 0.37 ms to execute
+2026-01-28 14:54:29,319 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:54:29] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:54:30,627 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:54:30,627 [INFO] app - Cache HIT: using cached metrics snapshot (age=29.9s, expires_at=2026-01-28T14:54:30.750415+00:00)
+2026-01-28 14:54:30,628 [INFO] app - read_metrics took 0.52 ms to execute
+2026-01-28 14:54:30,629 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:54:30] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:54:31,374 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:54:31,374 [INFO] app - Cache MISS: cached metrics snapshot expired (age=30.6s), refreshing
+2026-01-28 14:54:31,374 [INFO] app - Cache MISS: no valid snapshot, reading fresh metrics
+2026-01-28 14:54:31,375 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 14:54:32,459 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:54:32,502 [INFO] app - Cache MISS: cached metrics snapshot expired (age=31.8s), refreshing
+2026-01-28 14:54:32,556 [INFO] app - Cache MISS: no valid snapshot, reading fresh metrics
+2026-01-28 14:54:32,631 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 14:54:44,227 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6693 across 399 processes
+2026-01-28 14:54:44,244 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14691.90 MB / 16068.70 MB (91.4%)
+2026-01-28 14:54:44,259 [INFO] app - read_metrics took 12885.28 ms to execute
+2026-01-28 14:54:44,307 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:54:44] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:54:44,694 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6689 across 399 processes
+2026-01-28 14:54:44,695 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14691.69 MB / 16068.70 MB (91.4%)
+2026-01-28 14:54:44,695 [INFO] app - read_metrics took 12193.37 ms to execute
+2026-01-28 14:54:44,696 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:54:44] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:54:55,572 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:54:55,573 [INFO] app - Cache HIT: using cached metrics snapshot (age=23.1s, expires_at=2026-01-28T14:55:02.502189+00:00)
+2026-01-28 14:54:55,573 [INFO] app - read_metrics took 0.45 ms to execute
+2026-01-28 14:54:55,574 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:54:55] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:00,290 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:00,290 [INFO] app - Cache HIT: using cached metrics snapshot (age=27.8s, expires_at=2026-01-28T14:55:02.502189+00:00)
+2026-01-28 14:55:00,291 [INFO] app - read_metrics took 0.53 ms to execute
+2026-01-28 14:55:00,291 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:00] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:02,511 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:02,512 [INFO] app - Cache MISS: cached metrics snapshot expired (age=30.0s), refreshing
+2026-01-28 14:55:02,512 [INFO] app - Cache MISS: no valid snapshot, reading fresh metrics
+2026-01-28 14:55:02,513 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 14:55:11,084 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6735 across 400 processes
+2026-01-28 14:55:11,085 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14546.02 MB / 16068.70 MB (90.5%)
+2026-01-28 14:55:11,086 [INFO] app - read_metrics took 8573.65 ms to execute
+2026-01-28 14:55:11,086 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:11] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:14,728 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:14,729 [INFO] app - Cache HIT: using cached metrics snapshot (age=12.2s, expires_at=2026-01-28T14:55:32.512384+00:00)
+2026-01-28 14:55:14,729 [INFO] app - read_metrics took 0.34 ms to execute
+2026-01-28 14:55:14,730 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:14] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:17,878 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:17,879 [INFO] app - Cache HIT: using cached metrics snapshot (age=15.4s, expires_at=2026-01-28T14:55:32.512384+00:00)
+2026-01-28 14:55:17,880 [INFO] app - read_metrics took 0.70 ms to execute
+2026-01-28 14:55:17,880 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:17] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:21,112 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:21,112 [INFO] app - Cache HIT: using cached metrics snapshot (age=18.6s, expires_at=2026-01-28T14:55:32.512384+00:00)
+2026-01-28 14:55:21,113 [INFO] app - read_metrics took 0.48 ms to execute
+2026-01-28 14:55:21,113 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:21] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:24,058 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:24,058 [INFO] app - Cache HIT: using cached metrics snapshot (age=21.5s, expires_at=2026-01-28T14:55:32.512384+00:00)
+2026-01-28 14:55:24,059 [INFO] app - read_metrics took 0.40 ms to execute
+2026-01-28 14:55:24,059 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:24] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:26,339 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:26,340 [INFO] app - Cache HIT: using cached metrics snapshot (age=23.8s, expires_at=2026-01-28T14:55:32.512384+00:00)
+2026-01-28 14:55:26,340 [INFO] app - read_metrics took 0.40 ms to execute
+2026-01-28 14:55:26,341 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:26] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:27,718 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:27,718 [INFO] app - Cache HIT: using cached metrics snapshot (age=25.2s, expires_at=2026-01-28T14:55:32.512384+00:00)
+2026-01-28 14:55:27,719 [INFO] app - read_metrics took 0.49 ms to execute
+2026-01-28 14:55:27,719 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:27] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:55:44,051 [INFO] app - Metrics route called with conversion method 0
+2026-01-28 14:55:44,053 [INFO] app - Cache MISS: cached metrics snapshot expired (age=41.5s), refreshing
+2026-01-28 14:55:44,053 [INFO] app - Cache MISS: no valid snapshot, reading fresh metrics
+2026-01-28 14:55:44,053 [INFO] lib_metrics_datamodel.metrics_datamodel - Reading data from local device Dell
+2026-01-28 14:55:53,001 [INFO] lib_metrics_datamodel.metrics_datamodel - #System Threads: 6623 across 397 processes
+2026-01-28 14:55:53,002 [INFO] lib_metrics_datamodel.metrics_datamodel - RAM Usage: 14717.82 MB / 16068.70 MB (91.6%)
+2026-01-28 14:55:53,002 [INFO] app - read_metrics took 8949.94 ms to execute
+2026-01-28 14:55:53,003 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 14:55:53] "GET /metrics HTTP/1.1" 200 -
+2026-01-28 14:59:53,995 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 14:59:54,122 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:59:54,834 [INFO] root - Starting Flask app
+2026-01-28 14:59:54,859 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:59:54,866 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 14:59:56,897 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 14:59:56,999 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 14:59:57,668 [INFO] root - Starting Flask app
+2026-01-28 14:59:57,695 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 14:59:57,703 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 15:00:49,623 [INFO] root - Starting Flask app
+2026-01-28 15:00:49,679 [INFO] werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+2026-01-28 15:00:49,680 [INFO] werkzeug - [33mPress CTRL+C to quit[0m
+2026-01-28 15:00:49,681 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 15:00:50,438 [INFO] root - Starting Flask app
+2026-01-28 15:00:50,463 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 15:00:50,468 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 15:00:52,351 [INFO] werkzeug - 127.0.0.1 - - [28/Jan/2026 15:00:52] "[33mGET / HTTP/1.1[0m" 404 -
+2026-01-28 15:03:52,368 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 15:03:52,465 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 15:03:53,009 [INFO] root - Starting Flask app
+2026-01-28 15:03:53,034 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 15:03:53,037 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 15:04:00,093 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 15:04:00,206 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 15:04:00,923 [INFO] root - Starting Flask app
+2026-01-28 15:04:00,955 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 15:04:00,962 [INFO] werkzeug -  * Debugger PIN: 781-478-213
+2026-01-28 15:05:30,426 [INFO] werkzeug -  * Detected change in 'C:\\Users\\sreej\\.cursor\\projects\\CloudBasedSystemMonitoringDashboard\\app.py', reloading
+2026-01-28 15:05:30,562 [INFO] werkzeug -  * Restarting with stat
+2026-01-28 15:05:31,286 [INFO] root - Starting Flask app
+2026-01-28 15:05:31,318 [WARNING] werkzeug -  * Debugger is active!
+2026-01-28 15:05:31,323 [INFO] werkzeug -  * Debugger PIN: 781-478-213

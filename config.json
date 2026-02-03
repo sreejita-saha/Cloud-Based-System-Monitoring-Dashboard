@@ -6,6 +6,9 @@
   },
   "logging": {
     "log_dir": "logs"
+  },
+  "metrics": {
+    "cache_ttl_seconds": 30
   }
 }
 

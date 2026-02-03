@@ -1,14 +1,70 @@
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from threading import Lock
 
 from flask import Flask, jsonify, request
 
 from lib_config.config_loader import load_config
 from lib_utils.logging_setup import setup_logging
 from lib_blocktimer import BlockTimer
-from lib_metrics_datamodel.metrics_datamodel import Device
+from lib_metrics_datamodel.metrics_datamodel import Device, DataSnapshot
+from lib_config.config_loader import load_config
+# ...
+
+config = load_config()  # load once at import time
+
+CACHE_TTL_SECONDS = int(
+    config.get("metrics", {}).get("cache_ttl_seconds", 30)
+)
 
 app = Flask(__name__)
+
+
+CACHE_TTL_SECONDS = 30
+_cached_snapshot: DataSnapshot | None = None
+_cached_snapshot_ts: datetime | None = None
+_cache_lock = Lock()
+
+
+def get_cached_snapshot(
+    logger: logging.Logger,
+) -> tuple[DataSnapshot, bool, datetime | None, datetime | None]:
+    """
+    Return a cached metrics snapshot if it is fresh enough, otherwise refresh it.
+
+    Returns:
+        snapshot: The DataSnapshot instance
+        used_cache: True if cache was valid and reused (cache HIT), False if refreshed (cache MISS)
+        cache_created_at: When the current cached snapshot was created
+        cache_expires_at: When the current cached snapshot becomes invalid
+    """
+    global _cached_snapshot, _cached_snapshot_ts, CACHE_TTL_SECONDS
+
+    now = datetime.now(timezone.utc)
+
+    with _cache_lock:
+        if _cached_snapshot is not None and _cached_snapshot_ts is not None:
+            age = (now - _cached_snapshot_ts).total_seconds()
+            if age < CACHE_TTL_SECONDS:
+                expires_at = _cached_snapshot_ts + timedelta(seconds=CACHE_TTL_SECONDS)
+                logger.info(
+                    "Cache HIT: using cached metrics snapshot (age=%.1fs, expires_at=%s)",
+                    age,
+                    expires_at.isoformat(),
+                )
+                return _cached_snapshot, True, _cached_snapshot_ts, expires_at
+
+            logger.info(
+                "Cache MISS: cached metrics snapshot expired (age=%.1fs), refreshing",
+                age,
+            )
+
+        logger.info("Cache MISS: no valid snapshot, reading fresh metrics")
+        snapshot = Device.read_PC_metrics()
+        _cached_snapshot = snapshot
+        _cached_snapshot_ts = now
+        expires_at = now + timedelta(seconds=CACHE_TTL_SECONDS)
+        return snapshot, False, _cached_snapshot_ts, expires_at
 
 
 class HelloHandler:
@@ -47,10 +103,13 @@ def metrics():
     logger.info("Metrics route called with conversion method %s", conversion_method)
 
     try:
-        start_read_ts = datetime.now(timezone.utc).isoformat()
+        start_read_dt = datetime.now(timezone.utc)
+        start_read_ts = start_read_dt.isoformat()
 
         with BlockTimer("read_metrics", logger):
-            snapshot = Device.read_PC_metrics()
+            snapshot, used_cache, cache_created_at, cache_expires_at = get_cached_snapshot(
+                logger
+            )
 
             if conversion_method == 1:
                 # RAW JSON string
@@ -65,11 +124,22 @@ def metrics():
                 # Object direct to dict()
                 rest_ready = snapshot.to_dict()
 
-        respond_ts = datetime.now(timezone.utc).isoformat()
+        respond_dt = datetime.now(timezone.utc)
+        respond_ts = respond_dt.isoformat()
 
         response_payload = {
             "status": "success",
             "data": rest_ready,
+            "cache": {
+                "used_cache": used_cache,
+                "ttl_seconds": CACHE_TTL_SECONDS,
+                "snapshot_created_at": cache_created_at.isoformat()
+                if cache_created_at
+                else None,
+                "snapshot_expires_at": cache_expires_at.isoformat()
+                if cache_expires_at
+                else None,
+            },
             "timestamps": {
                 "start_read": start_read_ts,
                 "respond": respond_ts,
@@ -94,10 +164,13 @@ def metrics_view():
     logger.info("Metrics view called with conversion method %s", conversion_method)
 
     try:
-        start_read_ts = datetime.now(timezone.utc).isoformat()
+        start_read_dt = datetime.now(timezone.utc)
+        start_read_ts = start_read_dt.isoformat()
 
         with BlockTimer("read_metrics_view", logger):
-            snapshot = Device.read_PC_metrics()
+            snapshot, used_cache, cache_created_at, cache_expires_at = get_cached_snapshot(
+                logger
+            )
 
             if conversion_method == 1:
                 rest_ready = snapshot.to_json()
@@ -109,13 +182,24 @@ def metrics_view():
             else:
                 rest_ready = snapshot.to_dict()
 
-        respond_ts = datetime.now(timezone.utc).isoformat()
+        respond_dt = datetime.now(timezone.utc)
+        respond_ts = respond_dt.isoformat()
 
         import json as _json
 
         payload = {
             "status": "success",
             "data": rest_ready,
+            "cache": {
+                "used_cache": used_cache,
+                "ttl_seconds": CACHE_TTL_SECONDS,
+                "snapshot_created_at": cache_created_at.isoformat()
+                if cache_created_at
+                else None,
+                "snapshot_expires_at": cache_expires_at.isoformat()
+                if cache_expires_at
+                else None,
+            },
             "timestamps": {
                 "start_read": start_read_ts,
                 "respond": respond_ts,
@@ -178,6 +262,10 @@ if __name__ == "__main__":
     host = flask_cfg.get("host", "127.0.0.1")
     port = int(flask_cfg.get("port", 8080))
     debug = bool(flask_cfg.get("debug", True))
+
+    # Configure cache TTL from config (with a safe default)
+    metrics_cfg = config.get("metrics", {})
+    CACHE_TTL_SECONDS = int(metrics_cfg.get("cache_ttl_seconds", CACHE_TTL_SECONDS))
 
     logging.info(
         "Starting Flask app", extra={"host": host, "port": port, "debug": debug}
