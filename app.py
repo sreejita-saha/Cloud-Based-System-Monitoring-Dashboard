@@ -2,6 +2,8 @@ import logging
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from threading import Lock
+from dataclasses import dataclass, asdict
+from uuid import uuid4
 
 from flask import Flask, jsonify, request
 
@@ -254,6 +256,127 @@ def metrics_view():
             {"Content-Type": "text/html"},
         )
 
+
+# -----------------------------
+# In-memory "DB" for People
+# -----------------------------
+
+@dataclass
+class Person:
+    id: str
+    name: str
+    dob: str  # keep as string like "2004-01-31" for simplicity
+
+
+_people_db: dict[str, Person] = {}
+_people_lock = Lock()
+
+
+def _validate_person_payload(payload: dict, allow_partial: bool = False):
+    """
+    Validate request JSON body.
+    If allow_partial=True (for PUT), name/dob can be optional.
+    """
+    if payload is None:
+        return False, "Missing JSON body"
+
+    if not isinstance(payload, dict):
+        return False, "JSON body must be an object"
+
+    if not allow_partial:
+        if "name" not in payload or "dob" not in payload:
+            return False, "Required fields: name, dob"
+
+    if "name" in payload and (not isinstance(payload["name"], str) or not payload["name"].strip()):
+        return False, "Field 'name' must be a non-empty string"
+
+    if "dob" in payload and (not isinstance(payload["dob"], str) or not payload["dob"].strip()):
+        return False, "Field 'dob' must be a non-empty string (example: 2004-01-31)"
+
+    return True, None
+
+
+# -----------------------------
+# CRUD Endpoints
+# -----------------------------
+
+@app.route("/people", methods=["POST"])
+def create_person():
+    logger = app.logger
+    payload = request.get_json(silent=True)
+
+    ok, err = _validate_person_payload(payload, allow_partial=False)
+    if not ok:
+        return jsonify({"status": "error", "message": err}), 400
+
+    person_id = str(uuid4())
+
+    new_person = Person(
+        id=person_id,
+        name=payload["name"].strip(),
+        dob=payload["dob"].strip(),
+    )
+
+    with _people_lock:
+        _people_db[person_id] = new_person
+
+    logger.info("Created person %s", person_id)
+
+    return jsonify({"status": "success", "data": asdict(new_person)}), 201
+
+
+@app.route("/people", methods=["GET"])
+def get_all_people():
+    with _people_lock:
+        all_people = [asdict(p) for p in _people_db.values()]
+
+    return jsonify({"status": "success", "count": len(all_people), "data": all_people}), 200
+
+
+@app.route("/people/<person_id>", methods=["GET"])
+def get_one_person(person_id: str):
+    with _people_lock:
+        person = _people_db.get(person_id)
+
+    if person is None:
+        return jsonify({"status": "error", "message": "Person not found"}), 404
+
+    return jsonify({"status": "success", "data": asdict(person)}), 200
+
+
+@app.route("/people/<person_id>", methods=["PUT"])
+def update_person(person_id: str):
+    payload = request.get_json(silent=True)
+
+    ok, err = _validate_person_payload(payload, allow_partial=True)
+    if not ok:
+        return jsonify({"status": "error", "message": err}), 400
+
+    with _people_lock:
+        person = _people_db.get(person_id)
+        if person is None:
+            return jsonify({"status": "error", "message": "Person not found"}), 404
+
+        # Only update fields that exist in payload
+        if "name" in payload:
+            person.name = payload["name"].strip()
+        if "dob" in payload:
+            person.dob = payload["dob"].strip()
+
+        _people_db[person_id] = person
+
+    return jsonify({"status": "success", "data": asdict(person)}), 200
+
+
+@app.route("/people/<person_id>", methods=["DELETE"])
+def delete_person(person_id: str):
+    with _people_lock:
+        person = _people_db.pop(person_id, None)
+
+    if person is None:
+        return jsonify({"status": "error", "message": "Person not found"}), 404
+
+    return jsonify({"status": "success", "message": "Deleted", "data": asdict(person)}), 200
 
 if __name__ == "__main__":
     # Set up logging and load config
