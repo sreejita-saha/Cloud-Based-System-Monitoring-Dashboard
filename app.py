@@ -11,7 +11,8 @@ from lib_config.config_loader import load_config
 from lib_utils.logging_setup import setup_logging
 from lib_blocktimer import BlockTimer
 from lib_metrics_datamodel.metrics_datamodel import Device, DataSnapshot
-# ...
+from database import SessionLocal
+from models import People, Device, Snapshot, Metric
 
 # Resolve config path relative to this file so it works when cwd is not the project root (e.g. on PythonAnywhere)
 _APP_DIR = Path(__file__).resolve().parent
@@ -23,8 +24,14 @@ CACHE_TTL_SECONDS = int(
 
 app = Flask(__name__)
 
+# Ensure tables exist
+# In a production app, use Flask-Migrate (Alembic) instead
+with app.app_context():
+    from database import engine
+    from models import Base
+    Base.metadata.create_all(engine)
 
-CACHE_TTL_SECONDS = 30
+
 _cached_snapshot: DataSnapshot | None = None
 _cached_snapshot_ts: datetime | None = None
 _cache_lock = Lock()
@@ -261,15 +268,15 @@ def metrics_view():
 # In-memory "DB" for People
 # -----------------------------
 
-@dataclass
-class Person:
-    id: str
-    name: str
-    dob: str  # keep as string like "2004-01-31" for simplicity
+# @dataclass
+# class Person:
+#     id: str
+#     name: str
+#     dob: str  # keep as string like "2004-01-31" for simplicity
 
 
-_people_db: dict[str, Person] = {}
-_people_lock = Lock()
+# _people_db: dict[str, Person] = {}
+# _people_lock = Lock()
 
 
 def _validate_person_payload(payload: dict, allow_partial: bool = False):
@@ -302,81 +309,250 @@ def _validate_person_payload(payload: dict, allow_partial: bool = False):
 
 @app.route("/people", methods=["POST"])
 def create_person():
-    logger = app.logger
     payload = request.get_json(silent=True)
-
     ok, err = _validate_person_payload(payload, allow_partial=False)
     if not ok:
         return jsonify({"status": "error", "message": err}), 400
 
-    person_id = str(uuid4())
+    db = SessionLocal()
+    try:
+        person = People(
+            id=str(uuid4()),
+            name=payload["name"].strip(),
+            dob=payload["dob"].strip(),
+        )
+        db.add(person)
+        db.commit()
+        db.refresh(person)
 
-    new_person = Person(
-        id=person_id,
-        name=payload["name"].strip(),
-        dob=payload["dob"].strip(),
-    )
+        return jsonify({
+            "status": "success",
+            "data": {
+                "id": person.id,
+                "name": person.name,
+                "dob": person.dob,
+            },
+        }), 201
+    finally:
+        db.close()
 
-    with _people_lock:
-        _people_db[person_id] = new_person
-
-    logger.info("Created person %s", person_id)
-
-    return jsonify({"status": "success", "data": asdict(new_person)}), 201
 
 
 @app.route("/people", methods=["GET"])
 def get_all_people():
-    with _people_lock:
-        all_people = [asdict(p) for p in _people_db.values()]
+    db = SessionLocal()
+    try:
+        people = db.query(People).all()
+        result = [
+            {"id": p.id, "name": p.name, "dob": p.dob}
+            for p in people
+        ]
+        return jsonify({
+            "status": "success",
+            "count": len(result),
+            "data": result,
+        }), 200
+    finally:
+        db.close()
 
-    return jsonify({"status": "success", "count": len(all_people), "data": all_people}), 200
 
 
 @app.route("/people/<person_id>", methods=["GET"])
 def get_one_person(person_id: str):
-    with _people_lock:
-        person = _people_db.get(person_id)
+    db = SessionLocal()
+    try:
+        person = db.query(People).filter(People.id == person_id).first()
+        if person is None:
+            return jsonify({"status": "error", "message": "Person not found"}), 404
 
-    if person is None:
-        return jsonify({"status": "error", "message": "Person not found"}), 404
+        return jsonify({
+            "status": "success",
+            "data": {
+                "id": person.id,
+                "name": person.name,
+                "dob": person.dob,
+            },
+        }), 200
+    finally:
+        db.close()
 
-    return jsonify({"status": "success", "data": asdict(person)}), 200
 
 
 @app.route("/people/<person_id>", methods=["PUT"])
 def update_person(person_id: str):
     payload = request.get_json(silent=True)
-
     ok, err = _validate_person_payload(payload, allow_partial=True)
     if not ok:
         return jsonify({"status": "error", "message": err}), 400
 
-    with _people_lock:
-        person = _people_db.get(person_id)
+    db = SessionLocal()
+    try:
+        person = db.query(People).filter(People.id == person_id).first()
         if person is None:
             return jsonify({"status": "error", "message": "Person not found"}), 404
 
-        # Only update fields that exist in payload
         if "name" in payload:
             person.name = payload["name"].strip()
         if "dob" in payload:
             person.dob = payload["dob"].strip()
 
-        _people_db[person_id] = person
+        db.commit()
+        return jsonify({
+            "status": "success",
+            "data": {
+                "id": person.id,
+                "name": person.name,
+                "dob": person.dob,
+            },
+        }), 200
+    finally:
+        db.close()
 
-    return jsonify({"status": "success", "data": asdict(person)}), 200
 
 
 @app.route("/people/<person_id>", methods=["DELETE"])
 def delete_person(person_id: str):
-    with _people_lock:
-        person = _people_db.pop(person_id, None)
+    db = SessionLocal()
+    try:
+        person = db.query(People).filter(People.id == person_id).first()
+        if person is None:
+            return jsonify({"status": "error", "message": "Person not found"}), 404
 
-    if person is None:
-        return jsonify({"status": "error", "message": "Person not found"}), 404
+        db.delete(person)
+        db.commit()
+        return jsonify({"status": "success", "message": "Deleted"}), 200
+    finally:
+        db.close()
 
-    return jsonify({"status": "success", "message": "Deleted", "data": asdict(person)}), 200
+
+# -----------------------------
+# Snapshot API
+# -----------------------------
+
+@app.route("/api/snapshot", methods=["POST"])
+def create_snapshot():
+    payload = request.get_json(silent=True)
+    if not payload:
+        return jsonify({"status": "error", "message": "Missing JSON body"}), 400
+
+    # Validate minimal payload
+    # Expecting: { "device": { "name": "..." }, "timestamp": "...", "metrics": [ ... ] }
+    if "device" not in payload or "name" not in payload["device"]:
+        return jsonify({"status": "error", "message": "Missing device name"}), 400
+    
+    device_name = payload["device"]["name"]
+    # Provide defaults if missing
+    ts_str = payload.get("timestamp") # ISO string
+    metrics_list = payload.get("metrics", [])
+
+    db = SessionLocal()
+    try:
+        # 1. Find or Create Device
+        device = db.query(Device).filter(Device.name == device_name).first()
+        if not device:
+            device = Device(name=device_name)
+            db.add(device)
+            db.commit()
+            db.refresh(device)
+        
+        # Update last_seen
+        device.last_seen = datetime.utcnow()
+        
+        # 2. Create Snapshot
+        # Parse timestamp if provided, else default to now
+        snapshot_ts = datetime.utcnow()
+        if ts_str:
+            try:
+                # Naive parse for simplicity, ideally handle ISO8601 strictly
+                snapshot_ts = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+            except ValueError:
+                pass # Fallback to now
+
+        snapshot = Snapshot(device_id=device.id, timestamp=snapshot_ts)
+        db.add(snapshot)
+        db.commit()
+        db.refresh(snapshot)
+
+        # 3. Create Metrics
+        new_metrics = []
+        for m_data in metrics_list:
+            if "name" in m_data and "value" in m_data:
+                metric = Metric(
+                    snapshot_id=snapshot.id,
+                    name=m_data["name"],
+                    value=float(m_data["value"])
+                )
+                new_metrics.append(metric)
+        
+        if new_metrics:
+            db.add_all(new_metrics)
+            db.commit()
+
+        return jsonify({
+            "status": "success", 
+            "snapshot_id": snapshot.id,
+            "device_id": device.id,
+            "metrics_count": len(new_metrics)
+        }), 201
+
+    except Exception as e:
+        db.rollback()
+        app.logger.error(f"Error saving snapshot: {e}")
+        return jsonify({"status": "error", "message": str(e)}), 500
+    finally:
+        db.close()
+
+
+@app.route("/api/snapshots", methods=["GET"])
+def get_snapshots():
+    device_name = request.args.get("device_name")
+    limit = request.args.get("limit", 10, type=int)
+
+    db = SessionLocal()
+    try:
+        query = db.query(Snapshot).join(Device).order_by(Snapshot.timestamp.desc())
+
+        if device_name:
+            query = query.filter(Device.name == device_name)
+        
+        snapshots = query.limit(limit).all()
+
+        results = []
+        for s in snapshots:
+            metrics_data = [
+                {"name": m.name, "value": m.value} 
+                for m in s.metrics
+            ]
+            results.append({
+                "id": s.id,
+                "device": s.device.name,
+                "timestamp": s.timestamp.isoformat(),
+                "metrics": metrics_data
+            })
+        
+        return jsonify({"status": "success", "data": results}), 200
+    finally:
+        db.close()
+
+
+@app.route("/api/devices", methods=["GET"])
+def get_devices():
+    db = SessionLocal()
+    try:
+        devices = db.query(Device).all()
+        results = [
+            {
+                "id": d.id, 
+                "name": d.name, 
+                "first_seen": d.first_seen.isoformat() if d.first_seen else None,
+                "last_seen": d.last_seen.isoformat() if d.last_seen else None
+            } 
+            for d in devices
+        ]
+        return jsonify({"status": "success", "data": results}), 200
+    finally:
+        db.close()
+
 
 if __name__ == "__main__":
     # Set up logging and load config
